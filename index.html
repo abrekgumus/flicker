@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flicker & Frame | Galway's Independent Cinema</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --cinema-red: #E50914;
+            --cinema-neon-red: #ff3131;
+            --cinema-purple: #833ab4;
+            --cinema-dark: #0a0a0a;
+        }
+
+        body {
+            background-color: var(--cinema-dark);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-bebas {
+            font-family: 'Bebas Neue', cursive;
+        }
+
+        .netflix-carousel::-webkit-scrollbar {
+            display: none;
+        }
+        .netflix-carousel {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to top, var(--cinema-dark) 0%, transparent 100%);
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .btn-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(229, 9, 20, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0); }
+        }
+
+        .neon-glow {
+            text-shadow: 0 0 10px var(--cinema-neon-red), 0 0 20px var(--cinema-neon-red);
+        }
+
+        .vote-bar {
+            transition: width 1s ease-in-out;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 glass py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <i class="fas fa-film text-red-600 text-2xl"></i>
+            <span class="text-2xl font-bebas tracking-wider text-white">FLICKER & FRAME</span>
+        </div>
+        <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-widest uppercase">
+            <a href="#" class="hover:text-red-500 transition">Showtimes</a>
+            <a href="#" class="hover:text-red-500 transition">Membership</a>
+            <a href="#" class="hover:text-red-500 transition">Short Films</a>
+        </nav>
+        <div class="hidden lg:flex items-center space-x-4 glass px-4 py-1.5 rounded-full border-red-900/30">
+            <div class="flex -space-x-2">
+                <div class="w-6 h-6 rounded-full bg-red-600 border border-black flex items-center justify-center text-[8px] font-bold">1</div>
+                <div class="w-6 h-6 rounded-full bg-red-600 border border-black flex items-center justify-center text-[8px] font-bold">2</div>
+                <div class="w-6 h-6 rounded-full bg-gray-800 border border-black flex items-center justify-center text-[8px] font-bold text-gray-500">3</div>
+                <div class="w-6 h-6 rounded-full bg-gray-800 border border-black flex items-center justify-center text-[8px] font-bold text-gray-500">4</div>
+            </div>
+            <span class="text-[10px] font-bold tracking-tighter uppercase text-red-500">2 films to your next free ticket</span>
+        </div>
+        <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-xs font-bold uppercase tracking-widest transition">Sign In</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('./img/flicker-frame-hero.png');">
+            <div class="absolute inset-0 bg-black opacity-60"></div>
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl">
+            <h1 class="text-6xl md:text-8xl font-bebas mb-4 tracking-tight leading-none animate-fade-in">YOUR WEEKNIGHT <span class="text-red-600">ESCAPE</span> AWAITS</h1>
+            <p class="text-lg md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto font-light">Escape the routine. Tonight we're showing <span class="text-white font-semibold">LA HAINE (1995)</span> – Galway's favorite French classic. Only a few seats left.</p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-6">
+                <a href="#tonight" class="btn-pulse bg-red-600 text-white px-10 py-4 rounded font-bebas text-2xl tracking-widest hover:bg-red-700 transition transform hover:scale-105">WHAT'S ON TONIGHT?</a>
+                <a href="#" class="glass text-white px-8 py-4 rounded font-bebas text-2xl tracking-widest hover:bg-white hover:text-black transition">BROWSE WEEKLY</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Carousel -->
+    <section id="tonight" class="py-20 px-6 md:px-12 bg-[#0a0a0a]">
+        <h2 class="text-3xl md:text-4xl font-bebas mb-8 tracking-widest uppercase flex items-center">
+            <span class="w-12 h-1 bg-red-600 mr-4"></span> Trending This Week
+        </h2>
+        
+        <div class="netflix-carousel flex space-x-6 overflow-x-auto pb-8 snap-x">
+            <!-- Movie 1 -->
+            <div class="movie-card flex-none w-64 md:w-80 relative group snap-start transition duration-300">
+                <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop" alt="Movie" class="rounded shadow-2xl h-96 object-cover w-full">
+                <div class="absolute top-2 left-2 flex space-x-1">
+                    <span class="bg-red-600 text-[10px] font-bold px-2 py-1 rounded">TONIGHT</span>
+                    <span class="bg-black/60 backdrop-blur text-[10px] font-bold px-2 py-1 rounded">SELLING FAST</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 rounded">
+                    <h3 class="text-2xl font-bebas mb-2">LA HAINE</h3>
+                    <p class="text-xs text-gray-300 mb-4 line-clamp-2">Three young friends from the immigrant suburbs of Paris roam the city after a riot.</p>
+                    <button class="bg-white text-black py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-red-600 hover:text-white transition">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Movie 2 -->
+            <div class="movie-card flex-none w-64 md:w-80 relative group snap-start transition duration-300">
+                <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=2070&auto=format&fit=crop" alt="Movie" class="rounded shadow-2xl h-96 object-cover w-full">
+                <div class="absolute top-2 left-2 flex space-x-1">
+                    <span class="bg-purple-600 text-[10px] font-bold px-2 py-1 rounded">ONE NIGHT ONLY</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 rounded">
+                    <h3 class="text-2xl font-bebas mb-2">METROPOLIS</h3>
+                    <p class="text-xs text-gray-300 mb-4 line-clamp-2">The classic sci-fi masterpiece. Restored director's cut with a live synth score.</p>
+                    <button class="bg-white text-black py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-red-600 hover:text-white transition">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Movie 3 -->
+            <div class="movie-card flex-none w-64 md:w-80 relative group snap-start transition duration-300">
+                <img src="https://images.unsplash.com/photo-1518063319789-7217e6706b04?q=80&w=2074&auto=format&fit=crop" alt="The Red Shoes" class="rounded shadow-2xl h-96 object-cover w-full">
+                <div class="absolute top-2 left-2 flex space-x-1">
+                    <span class="bg-red-600 text-[10px] font-bold px-2 py-1 rounded">TOMORROW</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 rounded">
+                    <h3 class="text-2xl font-bebas mb-2">THE RED SHOES</h3>
+                    <p class="text-xs text-gray-300 mb-4 line-clamp-2">Powell & Pressburger's Technicolor dream. A young ballerina is torn between love and career.</p>
+                    <button class="bg-white text-black py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-red-600 hover:text-white transition">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Movie 4 -->
+            <div class="movie-card flex-none w-64 md:w-80 relative group snap-start transition duration-300">
+                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=2059&auto=format&fit=crop" alt="Movie" class="rounded shadow-2xl h-96 object-cover w-full">
+                <div class="absolute top-2 left-2 flex space-x-1">
+                    <span class="bg-green-600 text-[10px] font-bold px-2 py-1 rounded">FREE POPCORN</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 rounded">
+                    <h3 class="text-2xl font-bebas mb-2">IRISH SHORTS</h3>
+                    <p class="text-xs text-gray-300 mb-4 line-clamp-2">Support local. A showcase of Galway's finest up-and-coming filmmakers.</p>
+                    <button class="bg-white text-black py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-red-600 hover:text-white transition">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vote Section -->
+    <section class="py-20 px-6 md:px-12 bg-[#050505] relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bebas tracking-widest mb-4">GALWAY DECIDES</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">What are we watching next Thursday? The winning film earns a "Director's Special" screening with half-price drinks.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Option 1 -->
+                <div class="relative group cursor-pointer" onclick="castVote(0)">
+                    <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=2070&auto=format&fit=crop" alt="Option 1" class="rounded h-64 w-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    <div class="mt-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bebas text-2xl">SOLARIS (1972)</span>
+                            <span id="vote-pct-0" class="text-red-500 font-bold">34%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div id="vote-bar-0" class="vote-bar bg-red-600 h-full" style="width: 34%;"></div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="bg-red-600 text-white px-4 py-2 rounded font-bold uppercase tracking-widest text-xs">Vote Now</span>
+                    </div>
+                </div>
+
+                <!-- Option 2 -->
+                <div class="relative group cursor-pointer" onclick="castVote(1)">
+                    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2025&auto=format&fit=crop" alt="Option 2" class="rounded h-64 w-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    <div class="mt-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bebas text-2xl">AKIRA (1988)</span>
+                            <span id="vote-pct-1" class="text-red-500 font-bold">42%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div id="vote-bar-1" class="vote-bar bg-red-600 h-full" style="width: 42%;"></div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="bg-red-600 text-white px-4 py-2 rounded font-bold uppercase tracking-widest text-xs">Vote Now</span>
+                    </div>
+                </div>
+
+                <!-- Option 3 -->
+                <div class="relative group cursor-pointer" onclick="castVote(2)">
+                    <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=2070&auto=format&fit=crop" alt="Option 3" class="rounded h-64 w-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    <div class="mt-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bebas text-2xl">ERASERHEAD (1977)</span>
+                            <span id="vote-pct-2" class="text-red-500 font-bold">24%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div id="vote-bar-2" class="vote-bar bg-red-600 h-full" style="width: 24%;"></div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="bg-red-600 text-white px-4 py-2 rounded font-bold uppercase tracking-widest text-xs">Vote Now</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cinephile Passport Section -->
+    <section class="py-20 px-6 md:px-12 bg-[#050505] relative overflow-hidden border-t border-gray-900">
+        <!-- Leather/Textured Background simulation -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E'); mask-image: linear-gradient(to bottom, transparent, black, transparent);"></div>
+        
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="mb-12 md:flex justify-between items-end">
+                <div>
+                    <span class="text-red-500 font-bold tracking-widest uppercase text-sm mb-2 block flex items-center"><i class="fas fa-passport mr-2"></i> Your Collection</span>
+                    <h2 class="text-4xl md:text-5xl font-bebas tracking-widest">THE CINEPHILE PASSPORT</h2>
+                    <p class="text-gray-400 max-w-xl mt-4">Every weeknight screening earns you a unique, artist-commissioned digital stub. Collect 4 to unlock a free weekend pass.</p>
+                </div>
+                <div class="mt-6 md:mt-0 glass px-6 py-3 rounded-full inline-block border border-red-900/50 shadow-[0_0_15px_rgba(229,9,20,0.2)]">
+                    <span class="text-white font-bebas text-xl tracking-widest">STATUS: <span class="text-red-500 ml-2">2/4 TO FREE TICKET</span></span>
+                </div>
+            </div>
+
+            <!-- Passport Booklet Spread -->
+            <div class="bg-[#111] rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-gray-800 relative max-w-4xl mx-auto transform rotate-1 hover:rotate-0 transition duration-700">
+                <!-- Binding graphic down the middle -->
+                <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gray-800 hidden md:block z-20"></div>
+                <div class="absolute left-1/2 top-0 bottom-0 w-12 -ml-6 bg-gradient-to-r from-transparent via-black/40 to-transparent hidden md:block z-10"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    
+                    <!-- Left Page -->
+                    <div class="p-8 md:p-12 space-y-8 relative">
+                        <!-- Passport Watermark -->
+                        <i class="fas fa-film absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-9xl text-white/5 pointer-events-none"></i>
+                        
+                        <!-- Stub 1: La Haine (Minimalist/Gritty) -->
+                        <div class="bg-[#e2e2e2] text-black p-0 rounded-sm flex relative transform -rotate-2 hover:rotate-1 hover:scale-105 transition duration-300 shadow-xl cursor-pointer overflow-hidden border-2 border-white">
+                            <!-- Left perforated edge -->
+                            <div class="border-r-2 border-dashed border-gray-400 p-4 flex flex-col justify-between items-center bg-gray-100 w-24 shrink-0">
+                                <span class="font-bebas text-2xl transform -rotate-90 origin-center text-gray-500 tracking-widest mt-6">ADM 1</span>
+                                <div class="text-center mb-6">
+                                    <div class="font-bold text-[10px] uppercase">OCT</div>
+                                    <div class="font-bebas text-3xl">12</div>
+                                </div>
+                            </div>
+                            <div class="flex-grow p-4 relative">
+                                <h4 class="font-bebas text-3xl mb-0 leading-none">LA HAINE</h4>
+                                <div class="text-[10px] font-mono text-gray-600 mb-3 mt-1">TUE 21:00 • SCREEN 2 • SEAT F12</div>
+                                <!-- Artsy element -->
+                                <div class="h-10 w-full bg-black rounded-sm flex items-center justify-center overflow-hidden relative">
+                                    <span class="font-bebas text-white/80 tracking-widest z-10 text-sm">JUSQU'ICI TOUT VA BIEN</span>
+                                </div>
+                            </div>
+                            <!-- Stamp -->
+                            <div class="absolute -right-2 -bottom-2 w-16 h-16 border-4 border-red-600 text-red-600 rounded-full flex items-center justify-center transform rotate-[15deg] bg-transparent opacity-80 mix-blend-multiply pointer-events-none">
+                                <span class="font-bebas text-xl transform -rotate-12 border-t border-b border-red-600 px-1">SEEN</span>
+                            </div>
+                        </div>
+
+                        <!-- Stub 2: Akira (Cyberpunk/Neon) -->
+                        <div class="bg-[#0f172a] text-cyan-400 p-0 rounded-sm flex relative transform rotate-3 hover:-rotate-1 hover:scale-105 transition duration-300 shadow-[0_0_20px_rgba(34,211,238,0.15)] cursor-pointer overflow-hidden border border-cyan-800">
+                            <!-- Left perforated edge -->
+                            <div class="border-r border-dashed border-cyan-800/50 p-4 flex flex-col justify-between items-center bg-[#080d18] w-24 shrink-0">
+                                <span class="font-mono text-xs transform -rotate-90 origin-center text-cyan-800 tracking-widest mt-8">#2019</span>
+                                <div class="text-center mb-6">
+                                    <div class="font-bold text-[10px] uppercase text-cyan-600">OCT</div>
+                                    <div class="font-bebas text-3xl text-pink-500">19</div>
+                                </div>
+                            </div>
+                            <div class="flex-grow p-4 relative">
+                                <div class="absolute top-0 right-0 p-2 opacity-20"><i class="fas fa-barcode text-4xl"></i></div>
+                                <h4 class="font-bebas text-3xl mb-0 leading-none text-red-500 italic">AKIRA</h4>
+                                <div class="text-[10px] font-mono text-cyan-600 mb-3 mt-1">TUE 20:30 • SCREEN 1 • SEAT K04</div>
+                                <!-- Artsy element -->
+                                <div class="h-10 w-full bg-black rounded-sm flex items-center justify-center overflow-hidden relative border border-cyan-900/50">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-red-600 to-transparent opacity-20"></div>
+                                    <span class="font-mono text-[9px] text-pink-500/80 tracking-widest z-10">NEO-TOKYO IS ABOUT TO E.X.P.L.O.D.E</span>
+                                </div>
+                            </div>
+                            <!-- Stamp -->
+                            <div class="absolute right-4 top-2 w-16 h-12 border-2 border-pink-500 text-pink-500 flex items-center justify-center transform -rotate-12 bg-[#0f172a] opacity-90 shadow-[0_0_10px_rgba(236,72,153,0.3)] pointer-events-none">
+                                <span class="font-mono text-xs font-bold tracking-widest uppercase">Verified</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Page -->
+                    <div class="p-8 md:p-12 relative h-full min-h-[400px]">
+                        <!-- Passport Watermark -->
+                        <i class="fas fa-ticket-alt absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-9xl text-white/5 pointer-events-none"></i>
+                        
+                        <div class="flex flex-col justify-center items-center h-full border-2 border-dashed border-gray-800 rounded-lg bg-black/20 group hover:border-gray-600 hover:bg-black/40 transition duration-300 cursor-pointer">
+                            <div class="text-center opacity-40 group-hover:opacity-100 transition duration-300">
+                                <div class="w-16 h-16 rounded-full border-2 border-gray-600 flex items-center justify-center mx-auto mb-4 group-hover:border-red-600 group-hover:text-red-600 transition">
+                                    <i class="fas fa-plus text-2xl"></i>
+                                </div>
+                                <p class="font-bebas tracking-widest text-2xl text-gray-400 group-hover:text-white transition">NEXT STAMP PENDING</p>
+                                <p class="text-xs text-gray-500 mt-2 font-mono uppercase tracking-widest">Book a weeknight to claim</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Passport Signature/Info -->
+            <div class="max-w-4xl mx-auto mt-6 flex justify-between items-center text-xs text-gray-600 font-mono uppercase tracking-widest">
+                <span>Issued To: Member #8402</span>
+                <span>Valid At: Flicker & Frame</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community & Stats Section -->
+    <section class="py-20 px-6 md:px-12 bg-[#0a0a0a] border-t border-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 text-center divide-y md:divide-y-0 md:divide-x divide-gray-800">
+                <div class="py-4">
+                    <div class="text-5xl font-bebas text-red-600 mb-2">1,204</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-widest">Local Shorts Screened</div>
+                </div>
+                <div class="py-4">
+                    <div class="text-5xl font-bebas text-red-600 mb-2">8,450</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-widest">Weeknight Escapes</div>
+                </div>
+                <div class="py-4">
+                    <div class="text-5xl font-bebas text-red-600 mb-2">100%</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-widest">Independent</div>
+                </div>
+            </div>
+            
+            <h2 class="text-3xl md:text-4xl font-bebas mb-12 tracking-widest uppercase text-center flex items-center justify-center">
+                <span class="w-12 h-1 bg-red-600 mr-4"></span> Word on the Street <span class="w-12 h-1 bg-red-600 ml-4"></span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Comment 1 -->
+                <div class="glass p-6 rounded relative border-t-2 border-t-red-900/50 hover:border-t-red-600 transition">
+                    <i class="fas fa-quote-left text-red-900/30 text-4xl absolute top-4 left-4"></i>
+                    <p class="text-gray-300 italic mb-6 relative z-10 mt-6 text-sm">"Started coming on Tuesdays for the Mystery Movie. Now I'm here twice a week. It beats doomscrolling on the couch any day."</p>
+                    <div class="flex items-center space-x-3 border-t border-gray-800 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center font-bebas text-xl text-gray-400">SM</div>
+                        <div>
+                            <div class="text-white font-bold text-xs uppercase">Sarah M.</div>
+                            <div class="text-red-500 text-[10px] uppercase tracking-widest flex items-center"><i class="fas fa-medal mr-1"></i> Auteur Badge</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Comment 2 -->
+                <div class="glass p-6 rounded relative border-t-2 border-t-purple-900/50 hover:border-t-purple-600 transition">
+                    <i class="fas fa-quote-left text-purple-900/30 text-4xl absolute top-4 left-4"></i>
+                    <p class="text-gray-300 italic mb-6 relative z-10 mt-6 text-sm">"The Cinephile Passport is dangerously addictive. The custom ticket stubs you get for the classic screenings are basically digital art."</p>
+                    <div class="flex items-center space-x-3 border-t border-gray-800 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center font-bebas text-xl text-gray-400">JD</div>
+                        <div>
+                            <div class="text-white font-bold text-xs uppercase">James D.</div>
+                            <div class="text-purple-500 text-[10px] uppercase tracking-widest flex items-center"><i class="fas fa-ticket-alt mr-1"></i> Regular</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Comment 3 -->
+                <div class="glass p-6 rounded relative border-t-2 border-t-gray-700/50 hover:border-t-gray-500 transition">
+                    <i class="fas fa-quote-left text-gray-700/30 text-4xl absolute top-4 left-4"></i>
+                    <p class="text-gray-300 italic mb-6 relative z-10 mt-6 text-sm">"Finally a place that treats cinema like an event, not just content. Voting for Thursday's movie makes you feel like part of the family."</p>
+                    <div class="flex items-center space-x-3 border-t border-gray-800 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center font-bebas text-xl text-gray-400">EL</div>
+                        <div>
+                            <div class="text-white font-bold text-xs uppercase">Emma L.</div>
+                            <div class="text-gray-500 text-[10px] uppercase tracking-widest flex items-center"><i class="fas fa-star mr-1"></i> Supporter</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mystery Section -->
+    <section class="py-20 px-6 md:px-12 bg-gradient-to-r from-[#0a0a0a] to-[#1a0a0a]">
+        <div class="max-w-4xl mx-auto glass p-8 md:p-16 rounded-3xl flex flex-col md:flex-row items-center space-y-8 md:space-y-0 md:space-x-12">
+            <div class="flex-none w-48 h-48 bg-gray-900 rounded-2xl flex items-center justify-center border-2 border-dashed border-red-900 group hover:border-red-600 transition">
+                <i class="fas fa-question text-8xl text-red-900 group-hover:text-red-600 transition"></i>
+            </div>
+            <div class="flex-grow">
+                <span class="text-red-500 font-bold tracking-widest uppercase text-sm mb-2 block">Mystery Wednesdays</span>
+                <h2 class="text-4xl md:text-5xl font-bebas mb-4">FEELING ADVENTUROUS?</h2>
+                <p class="text-gray-300 mb-6">Grab a <span class="text-white font-bold">€5 ticket</span> for our weekly Mystery Cult Classic. You won't know what it is until the curtains rise.</p>
+                <div class="flex space-x-2 mb-8">
+                    <span class="glass px-3 py-1 rounded text-[10px] font-bold uppercase">NEON</span>
+                    <span class="glass px-3 py-1 rounded text-[10px] font-bold uppercase">SYNTH-POP</span>
+                    <span class="glass px-3 py-1 rounded text-[10px] font-bold uppercase">CAR CHASE</span>
+                </div>
+                <button class="bg-red-600 text-white px-8 py-3 rounded font-bold uppercase tracking-widest hover:bg-red-700 transition">GRAB €5 TICKET</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 md:px-12 border-t border-gray-900">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center space-x-2 mb-6">
+                    <i class="fas fa-film text-red-600 text-2xl"></i>
+                    <span class="text-3xl font-bebas tracking-wider">FLICKER & FRAME</span>
+                </div>
+                <p class="text-gray-400 max-w-md mb-8">Independent cinema in the heart of Galway. Supporting local short films, cult classics, and the foreign films you can't see anywhere else. Keep Galway Independent.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-white transition"><i class="fab fa-instagram text-2xl"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-white transition"><i class="fab fa-twitter text-2xl"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-white transition"><i class="fab fa-facebook text-2xl"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-bebas text-xl mb-6 tracking-widest">Support Local</h4>
+                <ul class="space-y-4 text-gray-500 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Irish Short Film Fund</a></li>
+                    <li><a href="#" class="hover:text-white transition">Creative Galway</a></li>
+                    <li><a href="#" class="hover:text-white transition">Volunteer</a></li>
+                    <li><a href="#" class="hover:text-white transition">Private Hire</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bebas text-xl mb-6 tracking-widest">Join the Club</h4>
+                <p class="text-gray-500 text-xs mb-4">Get the weekly drop of hidden gems and exclusive weeknight perks.</p>
+                <div class="flex">
+                    <input type="email" placeholder="email address" class="bg-gray-900 border border-gray-800 px-4 py-2 rounded-l w-full text-sm focus:outline-none focus:border-red-600">
+                    <button class="bg-red-600 px-4 py-2 rounded-r hover:bg-red-700 transition">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="mt-20 pt-8 border-t border-gray-900 text-center text-gray-600 text-[10px] uppercase tracking-widest">
+            &copy; 2026 Flicker & Frame Cinema Galway. Built with passion for film.
+        </div>
+    </footer>
+
+    <script>
+        function castVote(index) {
+            const bars = [34, 42, 24];
+            bars[index] += 1;
+            
+            // Normalize back to roughly 100%
+            const total = bars.reduce((a, b) => a + b, 0);
+            
+            bars.forEach((val, i) => {
+                const pct = Math.round((val / total) * 100);
+                document.getElementById(`vote-pct-${i}`).innerText = `${pct}%`;
+                document.getElementById(`vote-bar-${i}`).style.width = `${pct}%`;
+            });
+
+            // Add animation to the clicked one
+            const bar = document.getElementById(`vote-bar-${index}`);
+            bar.classList.add('neon-glow');
+            setTimeout(() => bar.classList.remove('neon-glow'), 500);
+        }
+
+        // Add scroll animation for header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-black/80');
+            } else {
+                header.classList.remove('bg-black/80');
+            }
+        });
+    </script>
+</body>
+</html>
